@@ -1,121 +1,269 @@
-# **MalWhere: AI-Powered Cybersecurity System**  
+# 🛡️ CyberShield AI – Intelligent Cyber Threat Detection Platform
 
-## **📌 Table of Contents**
-1. [Introduction](#introduction)  
-2. [Problem Statement](#problem-statement)  
-3. [Objectives](#objectives)  
-4. [Solution Overview](#solution-overview)  
-5. [Technologies and Tools](#technologies-and-tools)  
-6. [Deployment Guide](#deployment-guide)  
-7. [Testing and Evaluation](#testing-and-evaluation)  
-8. [Challenges Faced](#challenges-faced)  
-9. [Ethical Considerations](#ethical-considerations)  
-10. [Future Improvements](#future-improvements)  
-11. [Conclusion](#conclusion)  
+## Overview
+
+CyberShield AI is a unified cybersecurity platform designed to identify, analyze, and respond to digital threats using machine learning and artificial intelligence. The system combines network monitoring, malware analysis, phishing detection, and AI-powered security assistance into a single solution for proactive cyber defense.
+
+The platform helps security teams and users detect suspicious activities in real time, reduce response time, and improve overall security awareness.
 
 ---
 
-## **📌 1. Introduction**  
-With the rise of **cyber threats**, detecting **network intrusions, malware, and phishing attacks** is essential for digital security. **MalWhere** leverages **AI and Azure services** to provide **real-time, intelligent threat detection**.  
+## Key Features
+
+### 🔍 Network Intrusion Detection
+
+* Monitors live network traffic.
+* Detects unusual communication patterns and suspicious activities.
+* Analyzes packet-level information for threat identification.
+* Generates alerts for potentially malicious network behavior.
+
+### 🦠 Malware Analysis Engine
+
+* Scans executable files for malicious characteristics.
+* Extracts behavioral and structural file features.
+* Uses machine learning models to classify files as safe or malicious.
+* Supports automated monitoring of user-selected directories.
+
+### 🎣 Phishing Detection System
+
+* Analyzes emails and URLs for phishing indicators.
+* Identifies suspicious content and social engineering attempts.
+* Categorizes messages based on risk level.
+* Maintains logs for investigation and auditing.
+
+### 🤖 AI Security Assistant
+
+* Provides cybersecurity guidance and recommendations.
+* Answers security-related questions using generative AI.
+* Assists users in understanding detected threats.
+* Offers best practices for incident response and prevention.
+
+### 📊 Security Monitoring Dashboard
+
+* Centralized threat monitoring.
+* Real-time event tracking.
+* Security analytics and reporting.
+* Threat history and activity logs.
 
 ---
 
-## **📌 2. Problem Statement**  
-Traditional cybersecurity systems struggle with **scalability, real-time threat detection, and false positives**. Our AI-driven approach enhances detection accuracy and **automates cybersecurity defenses**.  
+## System Architecture
+
+CyberShield AI consists of the following modules:
+
+1. Data Collection Layer
+
+   * Network traffic capture
+   * File monitoring
+   * Email collection
+
+2. Threat Analysis Layer
+
+   * Intrusion Detection Model
+   * Malware Classification Model
+   * Phishing Detection Engine
+
+3. Intelligence Layer
+
+   * AI Security Assistant
+   * Threat Explanation Engine
+
+4. Presentation Layer
+
+   * Dashboard
+   * Alerts and Notifications
+   * Security Reports
 
 ---
 
-## **📌 3. Objectives**  
-- **Anomaly Detection (NIDS):** Identify suspicious network activity in real-time.  
-- **Malware Detection:** Detect and classify malicious files before execution.  
-- **Phishing Detection:** Flag phishing emails and malicious URLs.  
-- **Cybersecurity Awareness Chatbot:** Educate users on cybersecurity best practices.  
+## Technology Stack
+
+### Backend
+
+* Python
+* FastAPI
+* Uvicorn
+
+### Machine Learning
+
+* Scikit-learn
+* Random Forest Classifier
+* Pandas
+* NumPy
+
+### Security Tools
+
+* Scapy
+* Pefile
+
+### Cloud & AI
+
+* Azure OpenAI
+* Azure AI Services
+
+### Development Tools
+
+* Git
+* GitHub
+* VS Code
 
 ---
 
-## **📌 4. Solution Overview**  
+## Project Structure
 
-### **🔹 4.1 Anomaly Detection (NIDS)**  
-✔ **Captures live network packets** using **Scapy**.  
-✔ **Extracts critical network features** (IP, ports, protocol, packet size).  
-✔ **Classifies packets** using a **RandomForestClassifier** trained on **USTCTFC2016**.  
-✔ **Detects threats in real-time** and enhances security monitoring.  
-
-### **🔹 4.2 Malware Detection**  
-✔ **Extracts file features** using **pefile** for Portable Executable (PE) analysis.  
-✔ **Classifies files** as safe or malicious using a **Random Forest model**.  
-✔ **Monitors the Downloads folder** for suspicious files.  
-✔ **FastAPI backend handles malware classification requests**.  
-
-### **🔹 4.3 Phishing Detection**  
-✔ **Scans incoming emails** for phishing threats automatically.  
-✔ **Categorizes emails** into **safe, suspicious, or phishing**.  
-✔ **Logs phishing attempts** for security audits.  
-✔ **Guides users** on preventing phishing attacks.  
-
-### **🔹 4.4 Cybersecurity Awareness Chatbot**  
-✔ **Uses Azure OpenAI GPT-4** to provide **AI-driven cybersecurity assistance**.  
-✔ **Helps users handle security incidents** with step-by-step guidance.  
-✔ **Available 24/7** to answer cybersecurity queries.  
-
----
-
-## **📌 5. Technologies and Tools**  
-| **Component**            | **Technology Used**  |
-|--------------------------|---------------------|
-| **AI Models**            | RandomForest, GPT-4 |
-| **Network Traffic Analysis** | Scapy (Packet Sniffing) |
-| **Malware Detection**    | pefile, FastAPI |
-| **Email Processing**     | Azure Cognitive Services |
-| **Deployment**           | Azure AI, Uvicorn, FastAPI |
+```text
+CyberShield-AI/
+│
+├── NetworkDetection/
+│   ├── packet_monitor.py
+│   ├── intrusion_model.pkl
+│
+├── MalwareAnalysis/
+│   ├── malware_detector.py
+│   ├── feature_extractor.py
+│
+├── PhishingDetection/
+│   ├── email_scanner.py
+│   ├── phishing_classifier.py
+│
+├── SecurityAssistant/
+│   ├── chatbot.py
+│
+├── API/
+│   ├── server.py
+│
+├── datasets/
+├── models/
+├── requirements.txt
+└── README.md
+```
 
 ---
 
-## Deployment Guide
-1. Set up Azure Storage and AI Services.
-2. Add the following `.env` files:
-   - **Phishing Detection:**
-     ```
-     AZURE_OPENAI_ENDPOINT=<your_endpoint>
-     AZURE_API_KEY=<your_api_key>
-     FETCH_EMAILS_URL=<your_fetch_emails_url>
-     AZURE_OPENAI_DEPLOYMENT=<your_deployment>
-     ```
-   - **Chatbot:**
-     ```
-     AZURE_OPENAI_ENDPOINT=<your_endpoint>
-     AZURE_API_KEY=<your_api_key>
-     AZURE_OPENAI_DEPLOYMENT=<your_deployment>
-     ```
-3. Run the following scripts:
-   - **Malware Classification Server:** `uvicorn server:app --host 0.0.0.0 --port 8000`
-   - **File Monitoring Script:** `python MalwareDetectionInFiles/detectMalware.py`
-   - **Network Packet Monitoring Script:** `python networkIntrusion/demo.py`
-   - **Email Fetching Script:** `python phishingDetection/emailFetching.py`
-   - **Phishing Detection Server:** `python phishingDetection/server.py`
-   - **Chatbot Server:** `uvicorn server:app --host 127.0.0.1 --port 8000`
-4. Deploy the application on Azure App Service or a cloud-based platform.
+## Installation
 
-## Demo
-[Link](https://drive.google.com/file/d/13Zn_wJayLrsKWwE3O22Ib9UM8TUL24Wd/view?usp=drive_link)
+### Clone Repository
 
-## Testing and Evaluation
-- **Dataset Used:** Public cybersecurity datasets.
-- **Metrics Evaluated:**
-  - Accuracy & Precision
-  - Recall
-  - Inference Time
-- **Testing Results:** Evaluated using standard cybersecurity datasets.
+```bash
+git clone https://github.com/sasichintada/CyberShield-AI.git
+cd CyberShield-AI
+```
 
-## Challenges Faced
-- Handling imbalanced datasets for anomaly detection.
-- Reducing false positives in phishing detection.
-- Ensuring real-time processing without performance bottlenecks.
+### Create Virtual Environment
 
-## Ethical Considerations
-- **Bias Mitigation:** Ensuring fair and unbiased AI decision-making.
-- **Data Privacy & Compliance:** Following GDPR and Microsoft Responsible AI guidelines.
-- **Explainability:** Providing clear reasons for threat detection to end-users.
+```bash
+python -m venv venv
+```
 
-## Conclusion
-MalWhere is an innovative AI-powered cybersecurity system that detects network intrusions, malware, and phishing threats. By integrating Azure AI services and machine learning, it enables organizations to enhance their security posture with real-time, AI-driven threat detection.
+### Activate Environment
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Linux/Mac:
+
+```bash
+source venv/bin/activate
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Configuration
+
+Create a `.env` file in the root directory:
+
+```env
+AZURE_OPENAI_ENDPOINT=your_endpoint
+AZURE_OPENAI_API_KEY=your_api_key
+AZURE_OPENAI_DEPLOYMENT=your_deployment
+```
+
+---
+
+## Running the Application
+
+### Start API Server
+
+```bash
+uvicorn server:app --reload
+```
+
+### Start Malware Monitoring
+
+```bash
+python MalwareAnalysis/malware_detector.py
+```
+
+### Start Network Monitoring
+
+```bash
+python NetworkDetection/packet_monitor.py
+```
+
+### Start Phishing Detection
+
+```bash
+python PhishingDetection/email_scanner.py
+```
+
+---
+
+## Machine Learning Models
+
+| Module                 | Purpose                             |
+| ---------------------- | ----------------------------------- |
+| Intrusion Detection    | Detect suspicious network activity  |
+| Malware Classification | Identify malicious executable files |
+| Phishing Detection     | Detect phishing emails and URLs     |
+
+### Evaluation Metrics
+
+* Accuracy
+* Precision
+* Recall
+* F1-Score
+* Detection Time
+
+---
+
+## Future Enhancements
+
+* Deep Learning-based threat detection
+* Real-time SIEM integration
+* Threat intelligence feeds
+* Automated incident response
+* Cloud-native deployment
+* Explainable AI security reports
+* Role-based access control
+* Security event correlation engine
+
+---
+
+## Use Cases
+
+* Enterprise Security Monitoring
+* Educational Cybersecurity Labs
+* Security Research Projects
+* Threat Detection Automation
+* Cybersecurity Awareness Training
+
+---
+
+## Author
+
+**Sasank Kumari Chintada**
+
+---
+
+## License
+
+This project is developed for educational, research, and cybersecurity learning purposes.
